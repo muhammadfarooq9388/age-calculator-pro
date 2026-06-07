@@ -1,0 +1,315 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#020617,#0f172a);
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:1100px;
+    background:#1e293b;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+h1{
+    color:#fff;
+    font-size:2.7rem;
+}
+
+h2{
+    color:#fff;
+    margin-bottom:15px;
+}
+
+#themeBtn{
+    background:#8b5cf6;
+}
+
+#themeBtn:hover{
+    background:#7c3aed;
+}
+
+button{
+    border:none;
+    outline:none;
+    cursor:pointer;
+    padding:14px;
+    border-radius:10px;
+    color:#fff;
+    font-size:15px;
+    transition:.3s;
+    background:#3b82f6;
+}
+
+button:hover{
+    background:#2563eb;
+}
+
+.clock-card,
+.input-section,
+.progress-card,
+.result-card,
+.stats-card,
+.extra-card,
+.planet-card,
+.history-card{
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    margin-bottom:25px;
+}
+
+.clock-card{
+    text-align:center;
+}
+
+#liveClock{
+    color:#22c55e;
+    font-size:2rem;
+    margin-top:10px;
+}
+
+.input-section label{
+    display:block;
+    color:#fff;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.input-section input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:10px;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+.input-section button{
+    width:100%;
+}
+
+.birthday-message{
+    display:none;
+    text-align:center;
+    background:#22c55e;
+    color:#fff;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.progress-bar{
+    width:100%;
+    height:25px;
+    background:#334155;
+    border-radius:30px;
+    overflow:hidden;
+}
+
+#progressFill{
+    width:0%;
+    height:100%;
+    background:linear-gradient(90deg,#22c55e,#3b82f6);
+    transition:.5s;
+}
+
+#progressText{
+    color:#fff;
+    margin-top:10px;
+}
+
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.box{
+    background:#1e40af;
+    padding:25px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.box h3{
+    color:#fff;
+    font-size:2.2rem;
+    margin-bottom:8px;
+}
+
+.box p{
+    color:#cbd5e1;
+}
+
+.stats-card p,
+.extra-card p,
+.planet-card p{
+    color:#e2e8f0;
+    margin-bottom:12px;
+    font-size:16px;
+}
+
+#history{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.history-item{
+    background:#1e40af;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.history-item:hover{
+    background:#2563eb;
+}
+
+.action-buttons{
+    display:flex;
+    gap:15px;
+}
+
+.action-buttons button{
+    flex:1;
+}
+
+.action-buttons button:first-child{
+    background:#f59e0b;
+}
+
+.action-buttons button:first-child:hover{
+    background:#d97706;
+}
+
+.action-buttons button:last-child{
+    background:#22c55e;
+}
+
+.action-buttons button:last-child:hover{
+    background:#16a34a;
+}
+
+#toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#22c55e;
+    color:#fff;
+    padding:12px 20px;
+    border-radius:10px;
+    opacity:0;
+    transition:.3s;
+    z-index:999;
+}
+
+#toast.show{
+    opacity:1;
+}
+
+/* Light Mode */
+
+.light-mode{
+    background:#f1f5f9;
+}
+
+.light-mode .container{
+    background:#ffffff;
+}
+
+.light-mode h1,
+.light-mode h2{
+    color:#111827;
+}
+
+.light-mode .clock-card,
+.light-mode .input-section,
+.light-mode .progress-card,
+.light-mode .result-card,
+.light-mode .stats-card,
+.light-mode .extra-card,
+.light-mode .planet-card,
+.light-mode .history-card{
+    background:#e5e7eb;
+}
+
+.light-mode .stats-card p,
+.light-mode .extra-card p,
+.light-mode .planet-card p,
+.light-mode .input-section label{
+    color:#111827;
+}
+
+.light-mode .box{
+    background:#3b82f6;
+}
+
+.light-mode #progressText{
+    color:#111827;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    h1{
+        font-size:2rem;
+        text-align:center;
+    }
+
+    .result-grid{
+        grid-template-columns:1fr;
+    }
+
+    .action-buttons{
+        flex-direction:column;
+    }
+
+    #liveClock{
+        font-size:1.5rem;
+    }
+}
+
+@media(max-width:480px){
+
+    .container{
+        padding:20px;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    .box h3{
+        font-size:1.5rem;
+    }
+}
